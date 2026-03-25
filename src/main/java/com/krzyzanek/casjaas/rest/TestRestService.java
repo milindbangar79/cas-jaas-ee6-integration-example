@@ -30,7 +30,8 @@ public class TestRestService {
 	@RolesAllowed(value = {"user", CustomLoginModule.DEFAULT_ROLE})
 	public Response get() {
 		Principal principal = securityContext.getUserPrincipal();
-		return Response.ok("OK, principal from security context: " + principal.getName()).build();
+		String name = (principal != null) ? principal.getName() : "unknown";
+		return Response.ok("OK, principal from security context: " + name).build();
 	}
 
 
