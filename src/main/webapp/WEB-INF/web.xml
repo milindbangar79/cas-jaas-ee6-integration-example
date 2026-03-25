@@ -70,21 +70,21 @@
 		</init-param>
 		<init-param>
 			<param-name>casServerLoginUrl</param-name>
-			<param-value>https://sso-dev.jboss.org/login</param-value>
+			<param-value>${cas.property.casServerLoginUrl}</param-value>
 		</init-param>
 	</filter>
 	<!-- Other filters as needed -->
 
 	<filter-mapping>
 		<filter-name>BasicAuthenticationFilter</filter-name>
-		<url-pattern>*</url-pattern>
+		<url-pattern>/*</url-pattern>
 	</filter-mapping>
 
 	<!-- CAS client filter mappings -->
 	<!-- The order of the following filters is vitally important -->
 	<filter-mapping>
 		<filter-name>CAS Single Sign Out Filter</filter-name>
-		<url-pattern>*</url-pattern>
+		<url-pattern>/*</url-pattern>
 	</filter-mapping>
 	<filter-mapping>
 		<filter-name>CASWebAuthenticationFilter</filter-name>

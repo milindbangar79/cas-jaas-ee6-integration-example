@@ -11,7 +11,7 @@
 	<repositories>
 		<repository>
 			<id>eap</id>
-			<url>http://maven.repository.redhat.com/techpreview/all</url>
+			<url>https://maven.repository.redhat.com/techpreview/all</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>
@@ -23,7 +23,7 @@
 	<pluginRepositories>
 		<pluginRepository>
 			<id>eap</id>
-			<url>http://maven.repository.redhat.com/techpreview/all</url>
+			<url>https://maven.repository.redhat.com/techpreview/all</url>
 			<releases>
 				<enabled>true</enabled>
 			</releases>
@@ -38,6 +38,7 @@
 		<maven.compiler.target>1.7</maven.compiler.target>
 		<cas-java-client.version>3.3.1</cas-java-client.version>
 		<cas.property.serverName>http://localhost:8080</cas.property.serverName>
+		<cas.property.casServerLoginUrl>https://localhost:8443/cas/login</cas.property.casServerLoginUrl>
 		<jboss.bom.version>6.2.0.GA</jboss.bom.version>
 	</properties>
 
@@ -116,6 +117,7 @@
 			<id>openshift</id>
 			<properties>
 				<cas.property.serverName>${env.OPENSHIFT_APP_DNS}</cas.property.serverName>
+				<cas.property.casServerLoginUrl>${env.CAS_SERVER_LOGIN_URL}</cas.property.casServerLoginUrl>
 			</properties>
 			<build>
 				<plugins>

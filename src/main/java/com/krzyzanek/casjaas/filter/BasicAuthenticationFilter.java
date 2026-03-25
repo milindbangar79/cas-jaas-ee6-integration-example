@@ -6,6 +6,7 @@ import javax.servlet.*;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.logging.Level;
@@ -44,7 +45,7 @@ public class BasicAuthenticationFilter implements Filter {
 
 			// Alternatively use org.jboss.resteasy.util.Base64
 			byte[] decoded = Base64.decodeBase64(hash);
-			String usernamePassword = new String(decoded);
+			String usernamePassword = new String(decoded, StandardCharsets.UTF_8);
 
 			int colon = usernamePassword.indexOf(':');
 			if (colon > 0) {
@@ -58,6 +59,7 @@ public class BasicAuthenticationFilter implements Filter {
 				} catch (final ServletException e) {
 					log.log(Level.FINE, "Custom authentication failed.", e);
 					response.sendError(HttpServletResponse.SC_FORBIDDEN, e.getMessage());
+					return;
 				}
 			}
 		}
