@@ -1,14 +1,25 @@
 package com.example.telemetry.model;
 
+import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
+@Entity
+@Table(name = "telemetry_events")
 public class TelemetryEvent {
 
+    @Id
     private String id;
+
+    @Column(name = "event_name", nullable = false)
     private String eventName;
+
+    @Column(nullable = false)
     private Instant timestamp;
+
+    @Convert(converter = MetadataConverter.class)
+    @Column(columnDefinition = "TEXT")
     private Map<String, Object> metadata;
 
     public TelemetryEvent() {}
