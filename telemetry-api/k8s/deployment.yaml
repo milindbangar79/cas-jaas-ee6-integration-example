@@ -5,8 +5,8 @@ metadata:
   labels:
     app: telemetry-api
 spec:
-  # Must stay at 1 with ReadWriteOnce PVC — multiple replicas would split writes across pods.
-  # Upgrade to ReadWriteMany (NFS/EFS) if you ever need horizontal scaling.
+  # Must stay at 1 with ReadWriteOnce PVC — H2 file mode is single-process.
+  # Upgrade to ReadWriteMany (NFS/EFS) + PostgreSQL if horizontal scaling is needed.
   replicas: 1
   selector:
     matchLabels:
@@ -23,7 +23,9 @@ spec:
           ports:
             - containerPort: 8080
           env:
-            - name: TELEMETRY_STORAGE_PATH
+            # Points Spring Boot's H2 datasource URL to the PVC-backed directory.
+            # The .mv.db file is created here and survives pod restarts.
+            - name: TELEMETRY_DB_PATH
               value: /data/telemetry
           volumeMounts:
             - name: telemetry-data
